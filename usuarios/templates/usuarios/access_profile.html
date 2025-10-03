@@ -1,0 +1,5 @@
+<p>Bienvenido, {{ user.username }}!</p>
+<p>Tu bio: {{ user.profile.bio }}</p>
+{% if user.profile.avatar %}
+    <img src="{{ user.profile.avatar.url }}" alt="Avatar" width="100">
+{% endif %}

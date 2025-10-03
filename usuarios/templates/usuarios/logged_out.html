@@ -1,0 +1,10 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Sesión cerrada{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2>Has cerrado sesión.</h2>
+  <a href="{% url 'login' %}" class="btn btn-primary">Iniciar sesión otra vez</a>
+</div>
+{% endblock %}
