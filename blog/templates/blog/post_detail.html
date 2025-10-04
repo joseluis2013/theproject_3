@@ -1,0 +1,52 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+  <h1>{{ post.title }}</h1>
+  <p>{{ post.content }}</p>
+  <small>By {{ post.author }} on {{ post.created_at }}</small>
+
+  {% if user == post.author %}
+  <a href="{% url 'post_edit' post.pk %}" class="btn btn-warning btn-sm">Edit</a>
+  <a href="{% url 'post_delete' post.pk %}" class="btn btn-danger btn-sm">Delete</a>
+  {% endif %}
+
+  <hr>
+  <h3>Comments</h3>
+  <ul class="list-group mb-3">
+    {% for comment in comments %}
+      <li class="list-group-item">
+        <strong>{{ comment.author }}</strong> ({{ comment.created_at|date:"SHORT_DATETIME_FORMAT" }}):<br>
+        {{ comment.content }}
+      </li>
+    {% empty %}
+      <li class="list-group-item">No comments yet.</li>
+    {% endfor %}
+  </ul>
+
+  {% if user.is_authenticated %}
+    <h4>Add a comment</h4>
+    <form method="post">
+      {% csrf_token %}
+      {{ comment_form.as_p }}
+      <button type="submit" class="btn btn-primary">Post Comment</button>
+    </form>
+  {% else %}
+    <p><a href="{% url 'login' %}">Log in</a> to comment.</p>
+  {% endif %}
+
+  {% for comment in comments %}
+  <li class="list-group-item">
+    <strong>{{ comment.author }}</strong> ({{ comment.created_at|date:"SHORT_DATETIME_FORMAT" }}):<br>
+    {{ comment.content }}
+    {% if user == comment.author %}
+      <a href="{% url 'comment_edit' comment.pk %}" class="btn btn-warning btn-sm">Edit</a>
+      <a href="{% url 'comment_delete' comment.pk %}" class="btn btn-danger btn-sm">Delete</a>
+    {% endif %}
+  </li>
+  {% endfor %}
+
+  
+
+{% endblock %}
